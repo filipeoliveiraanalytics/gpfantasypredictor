@@ -451,7 +451,7 @@ function saveTeam({ announce = true } = {}) {
   };
   try {
     window.localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(saved));
-    if (announce) els.stageCopy.textContent = "Team will stay saved in this browser for the Las Vegas GP.";
+    if (announce) els.stageCopy.textContent = "Team will stay saved in this browser for the Qatar GP.";
   } catch {
     if (announce) els.stageCopy.textContent = "This browser could not save the team.";
   }
@@ -541,7 +541,7 @@ function populateAuditSelect() {
   const preferred = audits.find((audit) => audit.gp_key === gps[0].gp_key && audit.mode === "Post-Quali") || audits[0];
   els.auditSelect.value = preferred.gp_key;
   renderAuditStages(preferred.mode);
-  els.auditTeaserCopy.textContent = "Compare completed forecasts with official Fantasy scores, now including Brazil.";
+  els.auditTeaserCopy.textContent = "Compare completed forecasts with official Fantasy scores, now including Las Vegas.";
   els.auditButtonLabel.textContent = "Browse forecast reviews";
   renderAudit();
 }
@@ -682,26 +682,23 @@ function squadPriceWatch(rows, limitless = false) {
 
 function renderRaceContext() {
   if (!els.contextList) return;
-  const trackLogic = "Las Vegas rewards straight-line efficiency, heavy braking and traction. Cold tyres and long straights make warm-up and energy management important.";
-  const priceWatch = "Las Vegas thresholds use Mexico and Brazil scores at post-Brazil prices. Camara has only his Brazil score; his two-race estimate is low confidence.";
+  const trackLogic = "Lusail rewards high-speed cornering and sustained tyre management. Long loaded corners put particular stress on the front tyres; qualifying position remains important.";
+  const priceWatch = "Qatar thresholds use Brazil and Las Vegas scores at post-Vegas prices. All 33 assets, including Camara, now have two completed scores for the rolling three-race estimate. Thresholds are estimates, not official guarantees.";
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const practiceContext = [
-    ["Model status", "Post-quali update includes valid dry FP3 timing and the FIA final qualifying classification. FP1 was untimed and wet FP2 is excluded from dry pace. Only one dry practice session is available; the race remains a forecast."],
-    ["Practice review", "Russell led dry FP3 ahead of Antonelli and Norris. FIA deleted laps, including Hulkenberg's 1:36.029, are excluded. Qualifying was strongly affected by slipstream timing; no extra media-based pace adjustment is added."],
-    ["Qualifying", "Antonelli qualified first, Verstappen second and Russell third. Leclerc and Hamilton were eliminated in Q2. Bearman was not classified under 107%, so his qualifying NC penalty is included; the FIA has permitted him to start."],
-    ["Tyres", "C3 Hard, C4 Medium and C5 Soft. Dry FP3 timing is included; wet FP2 does not provide a comparable slick-tyre pace signal."],
-    ["Weather", "Cold-night conditions are a circuit prior, not a live race-hour forecast. Tyre warm-up and changing temperatures can materially alter this outlook."],
-    ["Haas seat", "Camara is confirmed for the Las Vegas race at $5.4M. Hirakawa drove Bearman's car in untimed FP1 only. No substitute-driver scores or history are inherited; Camara's price thresholds remain low confidence."],
-    ["Grid outlook", "FIA provisional grid applied: Verstappen P1, Russell P2, Norris P3, Hadjar P4, Lindblad P5, Antonelli P6. Leclerc P10, Hamilton P11, Piastri P17 and Bearman P22. This grid already includes penalties; none are applied twice. Lindblad's unsafe-release decision is a team fine, not a grid drop."],
-    ["McLaren update", "New turbochargers and aerodynamic parts are reported. Performance is updated from measured dry FP3 and qualifying inputs, without an additional speculative upgrade bonus. Piastri's grid drop is included."],
+    ["Model status", "Pre-weekend Qatar forecast using five completed races through Las Vegas. No Qatar practice or qualifying is included. Confidence is low before on-track running."],
+    ["Tyres", "C1 Hard, C2 Medium and C3 Soft, confirmed by Pirelli. Tyre-load and degradation parameters remain circuit priors until Qatar running provides measured evidence."],
+    ["Weather", "Warm, predominantly dry conditions are a circuit prior, not a verified race-hour weather forecast."],
+    ["Haas seat", "Camara is priced at $4.8M and remains the last-known Haas driver scenario. His Qatar entry is not confirmed. Thresholds use only his own Brazil and Vegas scores, with no inherited driver history."],
+    ["Grid outlook", "Perez has a confirmed five-place penalty for his next race, applied to Qatar race starts only. Qualifying remains unpenalised. Vegas-only power-unit penalties are not carried forward; the Qatar grid is not yet known."],
   ];
   if (!state.recommendation) {
-    els.contextTitle.textContent = "Las Vegas context.";
-    els.contextIntro.textContent = `${state.modelMode} Las Vegas forecast using post-Brazil prices.`;
+    els.contextTitle.textContent = "Qatar context.";
+    els.contextIntro.textContent = `${state.modelMode} Qatar forecast using post-Vegas prices.`;
     renderContextRows([
       ["Track logic", trackLogic],
-      ["Constructor logic", postQuali ? "Constructor projections include completed qualifying scores and forecast race points for both drivers." : afterPractice ? "Constructor projections use historical dry pace and the revised penalty-adjusted starting outlook. Wet practice provides no comparable dry-pace signal." : "Balance straight-line efficiency, braking and tyre warm-up with reliable points from both drivers."],
+      ["Constructor logic", "Constructor projections combine both drivers' forecast points with qualifying-stage and pit-stop expectations. High-speed pace, tyre management and reliability shape the Qatar outlook."],
       ...practiceContext,
       ["Chip plan", state.modelMode === "Post-Quali" ? "The weekend deadline has passed. New weekend chips cannot be activated. Final Fix, if eligible, requires a separate race-only comparison." : "Keep flexibility through practice. The model will only surface a chip when it clears the transfer and budget trade-off."],
       ["Price watch", priceWatch],
@@ -739,7 +736,7 @@ function renderRaceContext() {
       ? `$${format(Math.max(0, budgetLeft))}m remains after changes, with ${priceDelta >= 0 ? "+" : ""}${format(priceDelta)}m projected price momentum across the lineup.`
       : `$${format(Math.max(0, budgetLeft))}m remains after changes. Price growth is unavailable for at least one selected asset.`;
 
-  els.contextTitle.textContent = "Your Las Vegas plan.";
+  els.contextTitle.textContent = "Your Qatar plan.";
   els.contextIntro.textContent = `${state.recommendation.points} projected from a lineup tailored to your saved team, budget, and transfer plan.`;
   renderContextRows([
     ["Track logic", trackLogic],
@@ -984,10 +981,11 @@ function renderAuditDialog() {
     "United States": ["usa", "United States"],
     Mexico: ["mexico", "Mexico"],
     Brazil: ["brazil", "Brazil"],
+    "Las Vegas": ["usa", "United States"],
   };
   const [flagClass, flagLabel] = auditFlags[audit.gp_key] || ["spain", "Spain"];
   els.auditFlag.className = `audit-flag flag-${flagClass}`;
-  const flagImage = { Bahrain: "malaysia-flag.svg", Singapore: "singapore-flag.svg", "United States": "usa-flag.svg", Mexico: "mexico-flag.svg", Brazil: "brazil-flag.svg" }[audit.gp_key];
+  const flagImage = { Bahrain: "malaysia-flag.svg", Singapore: "singapore-flag.svg", "United States": "usa-flag.svg", "Las Vegas": "usa-flag.svg", Mexico: "mexico-flag.svg", Brazil: "brazil-flag.svg" }[audit.gp_key];
   els.auditFlag.style.backgroundImage = flagImage ? `url("${flagImage}")` : "";
   els.auditFlag.style.backgroundSize = flagImage ? "100% 100%" : "";
   els.auditFlag.setAttribute("aria-label", `${flagLabel} flag`);
