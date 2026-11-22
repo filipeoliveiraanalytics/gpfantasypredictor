@@ -569,3 +569,36 @@ constructor,HAA,Haas F1 Team,Haas F1 Team,12.2,296,2026-11-10,TRUE
 constructor,WIL,Williams,Williams,13.2,237,2026-11-10,TRUE
 constructor,AMR,Aston Martin,Aston Martin,3.9,-116,2026-11-10,TRUE
 constructor,CAD,Cadillac,Cadillac,3.0,-117,2026-11-10,TRUE
+driver,ANT,Kimi Antonelli,Mercedes,27.7,813,2026-11-22,TRUE
+driver,VER,Max Verstappen,Red Bull Racing,29.4,687,2026-11-22,TRUE
+driver,HAM,Lewis Hamilton,Ferrari,25.4,580,2026-11-22,TRUE
+driver,LEC,Charles Leclerc,Ferrari,24.9,539,2026-11-22,TRUE
+driver,RUS,George Russell,Mercedes,27.1,501,2026-11-22,TRUE
+driver,NOR,Lando Norris,McLaren,26.3,480,2026-11-22,TRUE
+driver,PIA,Oscar Piastri,McLaren,22.8,359,2026-11-22,TRUE
+driver,HAD,Isack Hadjar,Red Bull Racing,16.7,267,2026-11-22,TRUE
+driver,LAW,Liam Lawson,Racing Bulls,12.3,222,2026-11-22,TRUE
+driver,GAS,Pierre Gasly,Alpine,9.0,172,2026-11-22,TRUE
+driver,SAI,Carlos Sainz,Williams,8.4,152,2026-11-22,TRUE
+driver,LIN,Arvid Lindblad,Racing Bulls,8.8,140,2026-11-22,TRUE
+driver,COL,Franco Colapinto,Alpine,7.6,136,2026-11-22,TRUE
+driver,BOR,Gabriel Bortoleto,Audi,7.0,117,2026-11-22,TRUE
+driver,BEA,Oliver Bearman,Haas F1 Team,4.4,83,2026-11-22,TRUE
+driver,HUL,Nico Hulkenberg,Audi,7.0,64,2026-11-22,TRUE
+driver,ALO,Fernando Alonso,Aston Martin,4.2,36,2026-11-22,TRUE
+driver,PER,Sergio Perez,Cadillac,3.0,25,2026-11-22,TRUE
+driver,CAM,Rafael Camara,Haas F1 Team,4.8,-3,2026-11-22,TRUE
+driver,ALB,Alexander Albon,Williams,3.8,-11,2026-11-22,TRUE
+driver,BOT,Valtteri Bottas,Cadillac,3.0,-136,2026-11-22,TRUE
+driver,STR,Lance Stroll,Aston Martin,3.0,-162,2026-11-22,TRUE
+constructor,MER,Mercedes,Mercedes,34.0,1632,2026-11-22,TRUE
+constructor,FER,Ferrari,Ferrari,29.4,1365,2026-11-22,TRUE
+constructor,RBR,Red Bull Racing,Red Bull Racing,33.9,1176,2026-11-22,TRUE
+constructor,MCL,McLaren,McLaren,33.6,1102,2026-11-22,TRUE
+constructor,RBL,Racing Bulls,Racing Bulls,18.9,645,2026-11-22,TRUE
+constructor,ALP,Alpine,Alpine,18.2,457,2026-11-22,TRUE
+constructor,AUD,Audi,Audi,12.8,355,2026-11-22,TRUE
+constructor,HAA,Haas F1 Team,Haas F1 Team,12.0,321,2026-11-22,TRUE
+constructor,WIL,Williams,Williams,13.8,247,2026-11-22,TRUE
+constructor,AMR,Aston Martin,Aston Martin,3.3,-76,2026-11-22,TRUE
+constructor,CAD,Cadillac,Cadillac,3.0,-116,2026-11-22,TRUE
