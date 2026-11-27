@@ -687,11 +687,13 @@ function renderRaceContext() {
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const practiceContext = [
-    ["Model status", "Pre-weekend Qatar forecast using five completed races through Las Vegas. No Qatar practice or qualifying is included. Confidence is low before on-track running."],
-    ["Tyres", "C1 Hard, C2 Medium and C3 Soft, confirmed by Pirelli. Tyre-load and degradation parameters remain circuit priors until Qatar running provides measured evidence."],
+    ["Model status", "After Practice Qatar forecast includes full FP1/FP2 lap and stint timing checked against FIA classifications. FP2 had two red flags; interrupted and deleted laps are excluded. Qualifying and the final grid remain unknown."],
+    ["Practice review", "Antonelli and Russell led both sessions. Norris and Piastri were third and fourth in FP2. Soft-tyre running was disrupted, so matched compound/stint evidence is used alongside the five-race history, not headline lap gaps alone."],
+    ["Tyres", "C1 Hard, C2 Medium and C3 Soft. A 27-lap maximum applies per set including previous session use. The 57-lap race requires at least two stops; that minimum is included in the model. Exact set availability is not yet modelled."],
     ["Weather", "Warm, predominantly dry conditions are a circuit prior, not a verified race-hour weather forecast."],
-    ["Haas seat", "Camara is priced at $4.8M and remains the last-known Haas driver scenario. His Qatar entry is not confirmed. Thresholds use only his own Brazil and Vegas scores, with no inherited driver history."],
+    ["Haas seat", "Camara is confirmed for Qatar and Abu Dhabi at a current price of $4.8M. Thresholds use only his own Brazil and Vegas scores, with no inherited driver history. Crawford's FP1 outing is only a reduced Aston Martin car/team signal for Alonso, not Alonso's own lap performance."],
     ["Grid outlook", "Perez has a confirmed five-place penalty for his next race, applied to Qatar race starts only. Qualifying remains unpenalised. Vegas-only power-unit penalties are not carried forward; the Qatar grid is not yet known."],
+    ["Other news", "Hadjar's unsafe-act decision and Hulkenberg's pit-lane speeding decision are fines, not grid drops. Audi submitted a front brake-duct deflector update; no speculative pace bonus is added. FP2 incidents limited running for Gasly and Stroll; their samples are incomplete."],
   ];
   if (!state.recommendation) {
     els.contextTitle.textContent = "Qatar context.";
