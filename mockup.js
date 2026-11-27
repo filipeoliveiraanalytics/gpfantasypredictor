@@ -683,17 +683,16 @@ function squadPriceWatch(rows, limitless = false) {
 function renderRaceContext() {
   if (!els.contextList) return;
   const trackLogic = "Lusail rewards high-speed cornering and sustained tyre management. Long loaded corners put particular stress on the front tyres; qualifying position remains important.";
-  const priceWatch = "Qatar thresholds use Brazil and Las Vegas scores at post-Vegas prices. All 33 assets, including Camara, now have two completed scores for the rolling three-race estimate. Thresholds are estimates, not official guarantees.";
+  const priceWatch = "Price thresholds use Brazil and Las Vegas scores at current prices. All 33 available assets have two completed scores for the rolling three-race estimate. Price changes are estimates, not guarantees.";
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const practiceContext = [
-    ["Model status", "After Practice Qatar forecast includes full FP1/FP2 lap and stint timing checked against FIA classifications. FP2 had two red flags; interrupted and deleted laps are excluded. Qualifying and the final grid remain unknown."],
-    ["Practice review", "Antonelli and Russell led both sessions. Norris and Piastri were third and fourth in FP2. Soft-tyre running was disrupted, so matched compound/stint evidence is used alongside the five-race history, not headline lap gaps alone."],
-    ["Tyres", "C1 Hard, C2 Medium and C3 Soft. A 27-lap maximum applies per set including previous session use. The 57-lap race requires at least two stops; that minimum is included in the model. Exact set availability is not yet modelled."],
+    ["Model status", "FP1/FP2 lap and stint timing is checked against FIA classifications, with deleted and interrupted laps excluded. Forecast confidence is Medium (64/100). Qualifying and the final grid are still pending."],
+    ["Practice review", "Mercedes finished 1-2 in both sessions, with Norris and Piastri third and fourth in FP2. Two red flags disrupted FP2. Comparable compound and stint data is blended with the last five races; outright lap gaps are not treated as race-pace gaps."],
+    ["Tyres", "C1 Hard, C2 Medium and C3 Soft. Each set is limited to 27 laps, including earlier session use. The 57-lap race needs at least two stops, which the model includes. Remaining mileage on individual sets is not yet modelled."],
     ["Weather", "Warm, predominantly dry conditions are a circuit prior, not a verified race-hour weather forecast."],
-    ["Haas seat", "Camara is confirmed for Qatar and Abu Dhabi at a current price of $4.8M. Thresholds use only his own Brazil and Vegas scores, with no inherited driver history. Crawford's FP1 outing is only a reduced Aston Martin car/team signal for Alonso, not Alonso's own lap performance."],
-    ["Grid outlook", "Perez has a confirmed five-place penalty for his next race, applied to Qatar race starts only. Qualifying remains unpenalised. Vegas-only power-unit penalties are not carried forward; the Qatar grid is not yet known."],
-    ["Other news", "Hadjar's unsafe-act decision and Hulkenberg's pit-lane speeding decision are fines, not grid drops. Audi submitted a front brake-duct deflector update; no speculative pace bonus is added. FP2 incidents limited running for Gasly and Stroll; their samples are incomplete."],
+    ["Grid outlook", "Perez has a confirmed five-place penalty for Qatar, applied to race starts only. Qualifying remains unpenalised. Hadjar's and Hulkenberg's Friday decisions are fines, not grid drops."],
+    ["Running & updates", "FP2 incidents reduced Gasly's and Stroll's samples. Crawford's FP1 laps provide only a reduced car/team signal for Alonso. Audi declared a front brake-duct deflector update; no speculative pace bonus is applied."],
   ];
   if (!state.recommendation) {
     els.contextTitle.textContent = "Qatar context.";
@@ -702,7 +701,7 @@ function renderRaceContext() {
       ["Track logic", trackLogic],
       ["Constructor logic", "Constructor projections combine both drivers' forecast points with qualifying-stage and pit-stop expectations. High-speed pace, tyre management and reliability shape the Qatar outlook."],
       ...practiceContext,
-      ["Chip plan", state.modelMode === "Post-Quali" ? "The weekend deadline has passed. New weekend chips cannot be activated. Final Fix, if eligible, requires a separate race-only comparison." : "Keep flexibility through practice. The model will only surface a chip when it clears the transfer and budget trade-off."],
+      ["Chip plan", postQuali ? "The weekend deadline has passed. New weekend chips cannot be activated. Final Fix, if eligible, requires a separate race-only comparison." : "Keep flexibility until qualifying. Chip comparisons account for your available chips, budget and transfer costs; future-weekend chip value is not modelled."],
       ["Price watch", priceWatch],
     ]);
     return;
@@ -725,8 +724,8 @@ function renderRaceContext() {
     ? { out: nameList(outgoing), in: nameList(incoming) }
     : "The model retains your current squad, so no transfer is needed.";
   const constructorDetail = retainedConstructors.length === constructors.length
-    ? `${nameList(constructors)} retain your existing constructor exposure under the current budget and strategy.`
-    : `${nameList(constructors)} provide the best projected constructor combination under your current budget and strategy. ${postQuali ? "Final qualifying and the provisional starting grid are included." : afterPractice ? "Practice is included; qualifying and the final grid are still pending." : "This remains a pre-practice estimate."}`;
+    ? `${nameList(constructors)} are retained under your selected budget and strategy.`
+    : `${nameList(constructors)} are selected under your current budget and strategy. ${postQuali ? "Final qualifying and the provisional starting grid are included." : afterPractice ? "Practice is included; qualifying and the final grid are still pending." : "This remains a pre-practice estimate."}`;
   const chipDetail = state.recommendation.chipReason || (chip === "No chip"
     ? "Hold your chips. No available option creates enough projected upside over the standard transfer route."
     : limitless
@@ -905,7 +904,7 @@ function directRecommendation() {
   const context = finalSprint ? "Last Sprint weekend: no future Sprint is being reserved for these chips. " : "Current-weekend comparison only; future chip value is not modelled. ";
   return { ...(best || base), chip: best?.chip || "", chipReason: context +
     (best ? `${best.chip} has the strongest score under your selected approach. ` : "No evaluated chip improves the selected strategy. ") +
-    comparison + "." + limits };
+    (comparison ? `${comparison}.` : "") + limits };
 }
 
 function runOptimizer() {
