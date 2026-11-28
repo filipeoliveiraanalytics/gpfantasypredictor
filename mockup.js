@@ -687,12 +687,12 @@ function renderRaceContext() {
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const practiceContext = [
-    ["Model status", "FP1/FP2 lap and stint timing is checked against FIA classifications, with deleted and interrupted laps excluded. Forecast confidence is Medium (64/100). Qualifying and the final grid are still pending."],
-    ["Practice review", "Mercedes finished 1-2 in both sessions, with Norris and Piastri third and fourth in FP2. Two red flags disrupted FP2. Comparable compound and stint data is blended with the last five races; outright lap gaps are not treated as race-pace gaps."],
+    ["Model status", "Full FP1/FP2/FP3 lap and stint timing is checked against FIA classifications, with deleted and interrupted laps excluded. Forecast confidence is Medium (66/100). Qualifying and the final grid are still pending."],
+    ["Practice review", "Mercedes finished 1-2 in all three sessions. Verstappen and Hadjar were third and fourth in FP3, which ran without red flags. Comparable compound and stint data is blended with the last five races; outright lap gaps are not treated as race-pace gaps."],
     ["Tyres", "C1 Hard, C2 Medium and C3 Soft. Each set is limited to 27 laps, including earlier session use. The 57-lap race needs at least two stops, which the model includes. Remaining mileage on individual sets is not yet modelled."],
     ["Weather", "Warm, predominantly dry conditions are a circuit prior, not a verified race-hour weather forecast."],
     ["Grid outlook", "Perez has a confirmed five-place penalty for Qatar, applied to race starts only. Qualifying remains unpenalised. Hadjar's and Hulkenberg's Friday decisions are fines, not grid drops."],
-    ["Running & updates", "FP2 incidents reduced Gasly's and Stroll's samples. Crawford's FP1 laps provide only a reduced car/team signal for Alonso. Audi declared a front brake-duct deflector update; no speculative pace bonus is applied."],
+    ["Running & updates", "FP3 adds running for Gasly and Stroll after their interrupted FP2. Crawford's FP1 laps provide only a reduced car/team signal for Alonso. Audi declared a front brake-duct deflector update; no speculative pace bonus is applied."],
   ];
   if (!state.recommendation) {
     els.contextTitle.textContent = "Qatar context.";
