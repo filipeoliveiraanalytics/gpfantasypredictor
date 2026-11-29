@@ -305,18 +305,30 @@ function priceTrendTiers(row) {
 
   const premiumAsset = number(row.price_m) >= 18.5;
   const tiers = premiumAsset ? { good: 0.1, great: 0.3, poor: 0.1 } : { good: 0.2, great: 0.6, poor: 0.2 };
+  const rollingBounds = ["rolling_3race", "rolling_2race", "debut_single_race"].includes(threshold.method);
+  const priceTenths = Math.round(number(row.price_m) * 10);
+  const floorTenths = Math.round(number(row.price_floor_m, 3) * 10);
+  const ceilingTenths = rollingBounds ? 340 : Infinity;
+  const boundedDelta = (delta) => (Math.min(ceilingTenths, Math.max(floorTenths, priceTenths + Math.round(delta * 10))) - priceTenths) / 10;
+  const changeLabel = (delta) => {
+    const bounded = boundedDelta(delta);
+    return `${bounded > 0 ? "+" : bounded < 0 ? "-" : ""}$${format(Math.abs(bounded))}M`;
+  };
+  const ceilingLimited = boundedDelta(tiers.great) < tiers.great;
+  const floorLimited = boundedDelta(-tiers.great) > -tiers.great;
+  const capNote = [ceilingLimited ? "Upside capped at $34.0M." : "", floorLimited ? `Downside capped at $${format(floorTenths / 10)}M.` : ""].filter(Boolean).join(" ");
   const whole = (value) => format(value, 0);
   const present = (key) => String(threshold[key] ?? "").trim() !== "";
   const labels = [];
-  if (present("great_min")) labels.push([`+$${format(tiers.great)}M`, `>= ${whole(threshold.great_min)} pts`]);
-  if (present("good_min")) labels.push([`+$${format(tiers.good)}M`, `${whole(threshold.good_min)} to ${whole(threshold.good_max)} pts`]);
+  if (present("great_min")) labels.push([changeLabel(tiers.great), `>= ${whole(threshold.great_min)} pts`]);
+  if (present("good_min")) labels.push([changeLabel(tiers.good), `${whole(threshold.good_min)} to ${whole(threshold.good_max)} pts`]);
   if (present("zero_min")) labels.push(["$0.0M", `>= ${whole(threshold.zero_min)} pts`]);
   if (present("zero_max")) labels.push(["$0.0M", `<= ${whole(threshold.zero_max)} pts`]);
-  if (present("poor_min")) labels.push([`-$${format(tiers.poor)}M`, `${whole(threshold.poor_min)} to ${whole(threshold.poor_max)} pts`]);
-  if (present("terrible_max")) labels.push([`-$${format(tiers.great)}M`, `<= ${whole(threshold.terrible_max)} pts`]);
+  if (present("poor_min")) labels.push([changeLabel(-tiers.poor), `${whole(threshold.poor_min)} to ${whole(threshold.poor_max)} pts`]);
+  if (present("terrible_max")) labels.push([changeLabel(-tiers.great), `<= ${whole(threshold.terrible_max)} pts`]);
   return {
-    aria: `${title}. ${labels.map(([change, range]) => `${change}: ${range}`).join(". ")}.`,
-    markup: `<span class="trend-tooltip" role="tooltip"><b>${title}</b>${labels.map(([change, range]) => `<span><em>${change}</em><i>${range}</i></span>`).join("")}</span>`,
+    aria: `${title}. ${labels.map(([change, range]) => `${change}: ${range}`).join(". ")}.${capNote ? ` ${capNote}` : ""}`,
+    markup: `<span class="trend-tooltip" role="tooltip"><b>${title}</b>${labels.map(([change, range]) => `<span><em>${change}</em><i>${range}</i></span>`).join("")}${capNote ? `<small>${capNote}</small>` : ""}</span>`,
   };
 }
 
@@ -687,11 +699,11 @@ function renderRaceContext() {
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const practiceContext = [
-    ["Model status", "Full FP1/FP2/FP3 lap and stint timing is checked against FIA classifications, with deleted and interrupted laps excluded. Forecast confidence is Medium (66/100). Qualifying and the final grid are still pending."],
-    ["Practice review", "Mercedes finished 1-2 in all three sessions. Verstappen and Hadjar were third and fourth in FP3, which ran without red flags. Comparable compound and stint data is blended with the last five races; outright lap gaps are not treated as race-pace gaps."],
+    ["Model status", postQuali ? "Full practice and OpenF1 qualifying timing are checked against FIA provisional qualifying results and deleted laps. Forecast confidence is Medium (74/100). Final qualifying classification and the FIA starting-grid sheet remain pending." : "Full FP1/FP2/FP3 lap and stint timing is checked against FIA classifications, with deleted and interrupted laps excluded. Forecast confidence is Medium (66/100). Qualifying and the final grid are still pending."],
+    [postQuali ? "Qualifying review" : "Practice review", postQuali ? "Russell took pole ahead of Antonelli. Norris and Piastri qualified third and fourth, Hadjar fifth and Verstappen sixth; Leclerc was seventh and Hamilton ninth. Race projections retain the practice stint evidence and recent form, without retuning weights to match qualifying." : "Mercedes finished 1-2 in all three sessions. Verstappen and Hadjar were third and fourth in FP3, which ran without red flags. Comparable compound and stint data is blended with the last five races; outright lap gaps are not treated as race-pace gaps."],
     ["Tyres", "C1 Hard, C2 Medium and C3 Soft. Each set is limited to 27 laps, including earlier session use. The 57-lap race needs at least two stops, which the model includes. Remaining mileage on individual sets is not yet modelled."],
     ["Weather", "Warm, predominantly dry conditions are a circuit prior, not a verified race-hour weather forecast."],
-    ["Grid outlook", "Perez has a confirmed five-place penalty for Qatar, applied to race starts only. Qualifying remains unpenalised. Hadjar's and Hulkenberg's Friday decisions are fines, not grid drops."],
+    ["Grid outlook", postQuali ? "Camara's three-place penalty for impeding Bortoleto moves him from qualifying P15 to derived grid P18. Perez has a confirmed five-place penalty but remains P22. These penalties affect race starts, not qualifying points. The derived order awaits the FIA grid sheet." : "Perez has a confirmed five-place penalty for Qatar, applied to race starts only. Qualifying remains unpenalised. Hadjar's and Hulkenberg's Friday decisions are fines, not grid drops."],
     ["Running & updates", "FP3 adds running for Gasly and Stroll after their interrupted FP2. Crawford's FP1 laps provide only a reduced car/team signal for Alonso. Audi declared a front brake-duct deflector update; no speculative pace bonus is applied."],
   ];
   if (!state.recommendation) {
@@ -725,7 +737,7 @@ function renderRaceContext() {
     : "The model retains your current squad, so no transfer is needed.";
   const constructorDetail = retainedConstructors.length === constructors.length
     ? `${nameList(constructors)} are retained under your selected budget and strategy.`
-    : `${nameList(constructors)} are selected under your current budget and strategy. ${postQuali ? "Final qualifying and the provisional starting grid are included." : afterPractice ? "Practice is included; qualifying and the final grid are still pending." : "This remains a pre-practice estimate."}`;
+    : `${nameList(constructors)} are selected under your current budget and strategy. ${postQuali ? "Provisional qualifying and the penalty-adjusted derived grid are included." : afterPractice ? "Practice is included; qualifying and the final grid are still pending." : "This remains a pre-practice estimate."}`;
   const chipDetail = state.recommendation.chipReason || (chip === "No chip"
     ? "Hold your chips. No available option creates enough projected upside over the standard transfer route."
     : limitless
@@ -743,7 +755,7 @@ function renderRaceContext() {
     ["Track logic", trackLogic],
     ["Constructor logic", constructorDetail],
     ...practiceContext,
-    ["Chip plan", chipDetail],
+    ["Chip plan", postQuali ? "The weekend deadline has passed. New weekend chips cannot be activated. Final Fix, if eligible, requires a separate race-only comparison." : chipDetail],
     ["Price watch", squadPriceWatch(rows, limitless)],
     ["Transfer plan", transferDetail],
     ["Budget outlook", budgetDetail],

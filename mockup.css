@@ -340,6 +340,7 @@ td strong { font-size: 11px; }
 .trend-tooltip > span, .points-tooltip > span { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .trend-tooltip em, .points-tooltip em { color: #fff; font-style: normal; font-weight: bold; }
 .trend-tooltip i, .points-tooltip i { color: #e3e0d9; font-style: normal; }
+.trend-tooltip > small { margin-top: 3px; color: #e3e0d9; font-size: inherit; line-height: 1.4; }
 .trend-cell:hover .trend-tooltip, .trend-cell:focus-visible .trend-tooltip, .trend-cell.show-table-tooltip .trend-tooltip { opacity: 1; transform: translateY(0); visibility: visible; }
 .points-cell:hover .points-tooltip, .points-cell:focus-visible .points-tooltip, .points-cell.show-table-tooltip .points-tooltip { opacity: 1; transform: translate(-50%, 0); visibility: visible; }
 .trend-cell:focus-visible, .points-cell:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
