@@ -1,11 +1,12 @@
 {
   "CAM": {
-    "price_m": 5.4,
+    "price_m": 4.2,
     "status": "verified_screenshot",
-    "threshold_method": "rolling_2race",
+    "threshold_method": "rolling_3race",
     "known_points": [
-      -9
+      6,
+      6
     ],
-    "notes": "Brazil-only history. Las Vegas driver seat unconfirmed; no inherited Ocon or Hirakawa scores."
+    "notes": "Own Las Vegas and Qatar scores only."
   }
 }
