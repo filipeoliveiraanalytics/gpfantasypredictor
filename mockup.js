@@ -463,7 +463,7 @@ function saveTeam({ announce = true } = {}) {
   };
   try {
     window.localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(saved));
-    if (announce) els.stageCopy.textContent = "Team will stay saved in this browser for the Qatar GP.";
+    if (announce) els.stageCopy.textContent = "Team will stay saved in this browser for the Abu Dhabi GP.";
   } catch {
     if (announce) els.stageCopy.textContent = "This browser could not save the team.";
   }
@@ -553,7 +553,7 @@ function populateAuditSelect() {
   const preferred = audits.find((audit) => audit.gp_key === gps[0].gp_key && audit.mode === "Post-Quali") || audits[0];
   els.auditSelect.value = preferred.gp_key;
   renderAuditStages(preferred.mode);
-  els.auditTeaserCopy.textContent = "Compare completed forecasts with official Fantasy scores, now including Las Vegas.";
+  els.auditTeaserCopy.textContent = "Compare completed forecasts with official Fantasy scores, now including Qatar.";
   els.auditButtonLabel.textContent = "Browse forecast reviews";
   renderAudit();
 }
@@ -694,25 +694,23 @@ function squadPriceWatch(rows, limitless = false) {
 
 function renderRaceContext() {
   if (!els.contextList) return;
-  const trackLogic = "Lusail rewards high-speed cornering and sustained tyre management. Long loaded corners put particular stress on the front tyres; qualifying position remains important.";
-  const priceWatch = "Price thresholds use Brazil and Las Vegas scores at current prices. All 33 available assets have two completed scores for the rolling three-race estimate. Price changes are estimates, not guarantees.";
+  const trackLogic = "Yas Marina combines long straights and heavy braking with slow-corner exits. Traction matters, and Turn 6 offers a chance to pass.";
+  const priceWatch = "Price thresholds use Las Vegas and Qatar scores at current prices. The rolling three-race model is an estimate, not an official guarantee.";
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
-  const practiceContext = [
-    ["Model status", postQuali ? "Full practice and OpenF1 qualifying timing are checked against FIA provisional qualifying results and deleted laps. Forecast confidence is Medium (74/100). Final qualifying classification and the FIA starting-grid sheet remain pending." : "Full FP1/FP2/FP3 lap and stint timing is checked against FIA classifications, with deleted and interrupted laps excluded. Forecast confidence is Medium (66/100). Qualifying and the final grid are still pending."],
-    [postQuali ? "Qualifying review" : "Practice review", postQuali ? "Russell took pole ahead of Antonelli. Norris and Piastri qualified third and fourth, Hadjar fifth and Verstappen sixth; Leclerc was seventh and Hamilton ninth. Race projections retain the practice stint evidence and recent form, without retuning weights to match qualifying." : "Mercedes finished 1-2 in all three sessions. Verstappen and Hadjar were third and fourth in FP3, which ran without red flags. Comparable compound and stint data is blended with the last five races; outright lap gaps are not treated as race-pace gaps."],
-    ["Tyres", "C1 Hard, C2 Medium and C3 Soft. Each set is limited to 27 laps, including earlier session use. The 57-lap race needs at least two stops, which the model includes. Remaining mileage on individual sets is not yet modelled."],
-    ["Weather", "Warm, predominantly dry conditions are a circuit prior, not a verified race-hour weather forecast."],
-    ["Grid outlook", postQuali ? "Camara's three-place penalty for impeding Bortoleto moves him from qualifying P15 to derived grid P18. Perez has a confirmed five-place penalty but remains P22. These penalties affect race starts, not qualifying points. The derived order awaits the FIA grid sheet." : "Perez has a confirmed five-place penalty for Qatar, applied to race starts only. Qualifying remains unpenalised. Hadjar's and Hulkenberg's Friday decisions are fines, not grid drops."],
-    ["Running & updates", "FP3 adds running for Gasly and Stroll after their interrupted FP2. Crawford's FP1 laps provide only a reduced car/team signal for Alonso. Audi declared a front brake-duct deflector update; no speculative pace bonus is applied."],
+  const weekendContext = [
+    ["Model status", "Low confidence (54/100). The pre-weekend forecast uses five completed races through Qatar and no Abu Dhabi session data."],
+    ["Tyres", "C3 Hard, C4 Medium and C5 Soft. Qatar's tyre-set lap limit and two-stop minimum are not carried over."],
+    ["Weather", "Warm, mostly dry conditions are a model assumption, not a race-hour forecast."],
+    ["Grid outlook", "No Abu Dhabi grid penalties are included. The starting grid is projected."],
   ];
   if (!state.recommendation) {
-    els.contextTitle.textContent = "Qatar context.";
-    els.contextIntro.textContent = `${state.modelMode} Qatar forecast using post-Vegas prices.`;
+    els.contextTitle.textContent = "Abu Dhabi context.";
+    els.contextIntro.textContent = `${state.modelMode} Abu Dhabi forecast using post-Qatar prices.`;
     renderContextRows([
       ["Track logic", trackLogic],
-      ["Constructor logic", "Constructor projections combine both drivers' forecast points with qualifying-stage and pit-stop expectations. High-speed pace, tyre management and reliability shape the Qatar outlook."],
-      ...practiceContext,
+      ["Constructor logic", "Constructor projections combine both drivers' expected points with team qualifying bonuses and pit-stop points."],
+      ...weekendContext,
       ["Chip plan", postQuali ? "The weekend deadline has passed. New weekend chips cannot be activated. Final Fix, if eligible, requires a separate race-only comparison." : "Keep flexibility until qualifying. Chip comparisons account for your available chips, budget and transfer costs; future-weekend chip value is not modelled."],
       ["Price watch", priceWatch],
     ]);
@@ -749,12 +747,12 @@ function renderRaceContext() {
       ? `$${format(Math.max(0, budgetLeft))}m remains after changes, with ${priceDelta >= 0 ? "+" : ""}${format(priceDelta)}m projected price momentum across the lineup.`
       : `$${format(Math.max(0, budgetLeft))}m remains after changes. Price growth is unavailable for at least one selected asset.`;
 
-  els.contextTitle.textContent = "Your Qatar plan.";
+  els.contextTitle.textContent = "Your Abu Dhabi plan.";
   els.contextIntro.textContent = `${state.recommendation.points} projected from a lineup tailored to your saved team, budget, and transfer plan.`;
   renderContextRows([
     ["Track logic", trackLogic],
     ["Constructor logic", constructorDetail],
-    ...practiceContext,
+    ...weekendContext,
     ["Chip plan", postQuali ? "The weekend deadline has passed. New weekend chips cannot be activated. Final Fix, if eligible, requires a separate race-only comparison." : chipDetail],
     ["Price watch", squadPriceWatch(rows, limitless)],
     ["Transfer plan", transferDetail],
@@ -995,10 +993,11 @@ function renderAuditDialog() {
     Mexico: ["mexico", "Mexico"],
     Brazil: ["brazil", "Brazil"],
     "Las Vegas": ["usa", "United States"],
+    Qatar: ["qatar", "Qatar"],
   };
   const [flagClass, flagLabel] = auditFlags[audit.gp_key] || ["spain", "Spain"];
   els.auditFlag.className = `audit-flag flag-${flagClass}`;
-  const flagImage = { Bahrain: "malaysia-flag.svg", Singapore: "singapore-flag.svg", "United States": "usa-flag.svg", "Las Vegas": "usa-flag.svg", Mexico: "mexico-flag.svg", Brazil: "brazil-flag.svg" }[audit.gp_key];
+  const flagImage = { Bahrain: "malaysia-flag.svg", Singapore: "singapore-flag.svg", "United States": "usa-flag.svg", "Las Vegas": "usa-flag.svg", Mexico: "mexico-flag.svg", Brazil: "brazil-flag.svg", Qatar: "qatar-flag.svg" }[audit.gp_key];
   els.auditFlag.style.backgroundImage = flagImage ? `url("${flagImage}")` : "";
   els.auditFlag.style.backgroundSize = flagImage ? "100% 100%" : "";
   els.auditFlag.setAttribute("aria-label", `${flagLabel} flag`);
