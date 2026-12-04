@@ -699,7 +699,13 @@ function renderRaceContext() {
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const weekendContext = [
-    ["Model status", "Low confidence (54/100). The pre-weekend forecast uses five completed races through Qatar and no Abu Dhabi session data."],
+    ["Model status", afterPractice
+      ? "Medium confidence (63/100). The forecast includes verified FP1 and FP2 lap and stint timing, plus five completed races through Qatar. FP3 and qualifying are not included."
+      : "Low confidence (54/100). The pre-weekend forecast uses five completed races through Qatar and no Abu Dhabi session data."],
+    ...(afterPractice ? [
+      ["Practice review", "Verstappen led FP1 and Norris led FP2. Mercedes still leads the model's race outlook. Leclerc's projected grid advantage is not evidence of better long-run pace than Verstappen."],
+      ["Running & updates", "Four FP1 substitutes contribute reduced car evidence only. Lindblad completed seven FP2 laps, limiting his Friday race-pace evidence."],
+    ] : []),
     ["Tyres", "C3 Hard, C4 Medium and C5 Soft. Qatar's tyre-set lap limit and two-stop minimum are not carried over."],
     ["Weather", "Warm, mostly dry conditions are a model assumption, not a race-hour forecast."],
     ["Grid outlook", "No Abu Dhabi grid penalties are included. The starting grid is projected."],
