@@ -699,7 +699,9 @@ function renderRaceContext() {
   const afterPractice = state.modelMode === "After Practice";
   const postQuali = state.modelMode === "Post-Quali";
   const weekendContext = [
-    ["Model status", afterPractice
+    ["Model status", postQuali
+      ? "High confidence (82/100). This forecast uses all three practices and the final FIA qualifying classification. Weekend points include qualifying; race points are still projected."
+      : afterPractice
       ? "Medium confidence (65/100). The forecast uses verified lap and stint timing from all three practice sessions, plus five completed races through Qatar. It does not include qualifying."
       : "Low confidence (54/100). The pre-weekend forecast uses five completed races through Qatar and no Abu Dhabi session data."],
     ...(afterPractice ? [
@@ -708,7 +710,9 @@ function renderRaceContext() {
     ] : []),
     ["Tyres", "C3 Hard, C4 Medium and C5 Soft. Qatar's tyre-set lap limit and two-stop minimum are not carried over."],
     ["Weather", "Warm, mostly dry conditions are a model assumption, not a race-hour forecast."],
-    ["Grid outlook", "No Abu Dhabi grid penalties are included. The starting grid is projected."],
+    ["Grid outlook", postQuali
+      ? "Hadjar starts on pole ahead of Antonelli, Russell and Verstappen. The FIA provisional grid matches the qualifying order; no grid drops are reflected."
+      : "No Abu Dhabi grid penalties are included. The starting grid is projected."],
   ];
   if (!state.recommendation) {
     els.contextTitle.textContent = "Abu Dhabi context.";
@@ -963,7 +967,9 @@ function runOptimizer() {
         tripleBoost: result.tripleBoost,
         chipReason: result.chipReason,
       });
-      els.stageCopy.textContent = `${state.modelMode} recommendation updated from the live optimizer.`;
+      els.stageCopy.textContent = state.modelMode === "Post-Quali"
+        ? "Lineup comparison only. The weekend deadline has passed."
+        : `${state.modelMode} recommendation updated from the live optimizer.`;
       if (window.matchMedia("(max-width: 820px)").matches) closeMobileTeam();
       trackEvent("optimizer_result", {
         strategy: els.strategy.value,
