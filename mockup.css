@@ -22,6 +22,28 @@ body {
 }
 
 button, input, select { font: inherit; }
+body:not([data-offseason]) .season-break,
+body[data-offseason] :is(#workspace, .topbar-meta, .mobile-actions) { display: none; }
+body[data-offseason] .topbar { display: flex; justify-content: center; padding: 14px; }
+.season-break { width: min(1050px, 90%); margin: 0 auto 60px; }
+.season-break .season-note { text-align: center; padding: 40px 0; border-bottom: 1px solid var(--ink); margin-bottom: 32px; }
+.launch-request { display: inline-block; margin: 20px 0 8px; padding: 13px 24px; background: var(--teal); color: white; font-weight: bold; }
+.launch-request:is(:hover, :focus-visible) { background: var(--ink); }
+#launch-help { display: block; color: #56544e; font-size: 13px; }
+.season-break h1 { font: bold 60px/1.1 Georgia, serif; margin: 12px 0 16px; }
+.season-break h2 { font: bold 28px/1.2 Georgia, serif; margin: 0 0 8px; }
+.season-break p:not(.kicker) { color: #56544e; font-size: 16px; line-height: 1.55; margin: 0; }
+.season-break .season-note p:not(.kicker) { max-width: 575px; margin: auto; }
+#season-reviews { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); column-gap: 32px; }
+#season-reviews button { display: flex; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid var(--rule); padding: 18px 4px; background: transparent; color: var(--ink); font: bold 17px Georgia, serif; text-align: left; }
+#season-reviews button::after { content: "\2192"; color: var(--teal); margin-left: auto; font: 22px Arial, sans-serif; }
+#season-reviews button:is(:hover, :focus-visible) { background: var(--surface); color: var(--teal); }
+@media (max-width: 650px) {
+  .season-break .season-note { padding: 36px 0; margin-bottom: 24px; }
+  .season-break h1 { font-size: 38px; }
+  .season-break h2 { font-size: 24px; }
+  #season-reviews { margin-top: 12px; }
+}
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
@@ -231,6 +253,9 @@ dd { margin: 4px 0 0; font-size: 18px; font-family: Georgia, 'Times New Roman', 
 .audit-flag.flag-netherlands { background: linear-gradient(to bottom, #ae1c28 0 33.333%, #fff 33.333% 66.666%, #21468b 66.666%); }
 .audit-flag.flag-italy { background: linear-gradient(to right, #009246 0 33.333%, #fff 33.333% 66.666%, #ce2b37 66.666%); }
 .audit-flag.flag-azerbaijan { background: url("azerbaijan-flag.svg") center / contain no-repeat; }
+.audit-flag.flag-bahrain { background: #ce1126; }
+.audit-flag.flag-bahrain::before { content: ""; display: block; height: 100%; background: white; clip-path: polygon(0 0, 25% 0, 42% 10%, 25% 20%, 42% 30%, 25% 40%, 42% 50%, 25% 60%, 42% 70%, 25% 80%, 42% 90%, 25% 100%, 0 100%); }
+#season-reviews .audit-flag { width: 20px; height: 20px; border-radius: 50%; overflow: hidden; background-size: cover; }
 .race-header h2 { margin: 9px 0 7px; font-size: 40px; line-height: .95; }
 .race-header p:not(.kicker) { margin: 0; color: var(--muted); font-size: 12px; }
 .divider { margin: 0 5px; color: var(--rule); }

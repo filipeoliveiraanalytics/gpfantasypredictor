@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>F1 Fantasy Predictor & Team Optimizer | GP Fantasy Predictor</title>
-  <meta name="description" content="Build a stronger F1 Fantasy lineup with GP-specific projections, transfer planning, price value, chips, and model-backed race context.">
+  <meta name="description" content="Compare 2026 forecasts with official F1 Fantasy points while I prepare GP Fantasy Predictor for the 2027 season.">
   <meta name="author" content="Filipe Oliveira Analytics">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f4f2ed">
@@ -15,15 +15,15 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gpfantasypredictor.com/">
   <meta property="og:title" content="F1 Fantasy Predictor & Team Optimizer | GP Fantasy Predictor">
-  <meta property="og:description" content="Turn the latest GP model into an F1 Fantasy lineup with transfer, price, chip, and track context.">
+  <meta property="og:description" content="GP Fantasy Predictor returns in 2027. Browse the 2026 F1 Fantasy forecast reviews.">
   <meta property="og:image" content="https://gpfantasypredictor.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="F1 Fantasy Predictor & Team Optimizer">
-  <meta name="twitter:description" content="A fan-made F1 Fantasy predictor powered by GP prediction modelling.">
+  <meta name="twitter:description" content="GP Fantasy Predictor returns in 2027. Browse the 2026 F1 Fantasy forecast reviews.">
   <meta name="twitter:image" content="https://gpfantasypredictor.com/og-image.png">
-  <link rel="stylesheet" href="mockup.css?v=price-cap-note-20261128">
+  <link rel="stylesheet" href="mockup.css?v=offseason-2027-2">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,7 +39,7 @@
     }
   </script>
 </head>
-<body>
+<body data-offseason>
   <header class="topbar">
     <div class="brand"><img class="brand-mark" src="logo-gp-header.png?v=gp-header-v1" alt="GP" width="58" height="32">Fantasy Predictor</div>
     <div class="topbar-meta">Abu Dhabi GP <span class="topbar-separator"></span> <span id="topbar-stage">Post-Quali</span><span id="topbar-updated" class="topbar-updated" hidden>Last updated: <time id="topbar-updated-time"></time></span></div>
@@ -50,6 +50,19 @@
     </div>
   </header>
 
+  <section class="season-break" role="main" aria-labelledby="season-title">
+    <div class="season-note">
+      <p class="kicker">Season break</p>
+      <h1 id="season-title">See you in 2027.</h1>
+      <p>Thanks for using GP Fantasy Predictor this season. I&rsquo;m working on updates to the team optimizer for 2027.</p>
+      <a class="launch-request" href="mailto:filipe@filipeoliveiraanalytics.com?subject=GP%20Fantasy%20Predictor%202027%20launch&amp;body=Hi%20Filipe%2C%0D%0A%0D%0APlease%20email%20me%20at%20this%20address%20when%20GP%20Fantasy%20Predictor%202027%20goes%20live.%0D%0A%0D%0AThanks%21" aria-describedby="launch-help">Notify me when it&rsquo;s live</a>
+      <small id="launch-help">Opens your email app. Press Send to request one launch email.</small>
+    </div>
+    <h2>2026 forecast reviews</h2>
+    <p>I started GP Fantasy Predictor partway through the 2026 season, so the first review is the Dutch Grand Prix.</p>
+    <p>Compare my forecasts with official Fantasy points for each driver and constructor.</p>
+    <div id="season-reviews" aria-live="polite">Loading reviews&hellip;</div>
+  </section>
   <main id="workspace" class="workspace">
     <aside id="team-panel" class="team-panel" aria-label="Your team">
       <div class="mobile-team-summary">
@@ -120,7 +133,7 @@
       <p id="context-intro" class="context-intro">Long straights, heavy braking and traction shape the Yas Marina outlook.</p>
       <dl id="context-list" class="context-list"></dl>
       <section class="context-schedule"><p id="schedule-heading" class="kicker">Weekend schedule (Your time)</p><dl class="schedule"><div><dt>FP1</dt><dd><time data-session-start="2026-12-04T09:30:00Z">04/12 09:30 UTC</time></dd></div><div><dt>FP2</dt><dd><time data-session-start="2026-12-04T13:00:00Z">04/12 13:00 UTC</time></dd></div><div><dt>FP3</dt><dd><time data-session-start="2026-12-05T10:30:00Z">05/12 10:30 UTC</time></dd></div><div><dt>Qualifying</dt><dd><time data-session-start="2026-12-05T14:00:00Z">05/12 14:00 UTC</time></dd></div><div><dt>Race</dt><dd><time data-session-start="2026-12-06T13:00:00Z">06/12 13:00 UTC</time></dd></div></dl></section>
-      <section class="audit-teaser" aria-label="Forecast versus real points"><p class="kicker">Forecast vs real points</p><p id="audit-teaser-copy">Browse completed forecasts and compare them with official F1 Fantasy scoring.</p><button id="open-audit" type="button"><span id="audit-button-label">Browse forecast reviews</span><i aria-hidden="true">→</i></button></section>
+      <section class="audit-teaser" aria-label="Forecast versus real points"><p class="kicker">Forecast vs real points</p><p id="audit-teaser-copy">Compare completed forecasts with official Fantasy scores, now including Abu Dhabi.</p><button id="open-audit" type="button"><span id="audit-button-label">Browse forecast reviews</span><i aria-hidden="true">→</i></button></section>
     </aside>
 
     <aside class="audit-panel" hidden aria-hidden="true">
@@ -148,6 +161,6 @@
   <dialog id="picker-dialog" class="dialog" aria-labelledby="picker-title"><form method="dialog"><header><div><p class="kicker">Current Team</p><h2 id="picker-title">Choose drivers</h2></div><button class="icon-button" value="cancel" aria-label="Close picker">×</button></header><label class="picker-search">Search drivers or teams<input id="picker-search" type="search" placeholder="Name or team" autocomplete="off"></label><p id="picker-help" class="muted" role="status" aria-live="polite"></p><div id="picker-options" class="picker-options"></div><footer><button id="apply-picker" class="primary" type="button">Apply selection <span>→</span></button></footer></form></dialog>
 <dialog id="audit-dialog" class="dialog audit-dialog"><form method="dialog"><header><div><p class="kicker">Forecast vs Real Points</p><h2 class="audit-title"><span id="audit-flag" class="audit-flag flag-spain" aria-label="Spain flag"></span><span id="audit-title">Selected audit</span></h2></div><button class="icon-button" value="cancel" aria-label="Close audit">×</button></header><p id="audit-note" class="muted"></p><div class="audit-controls"><label class="audit-select-label">Grand Prix<select id="audit-select" aria-label="Grand Prix"></select></label><fieldset class="audit-stage-control"><legend>Forecast stage</legend><div id="audit-stage-options"></div></fieldset></div><div class="audit-tables"><section><h3>Drivers</h3><table><thead><tr><th aria-label="Name"></th><th>Est.</th><th>Actual</th><th>Delta</th></tr></thead><tbody id="audit-driver-rows"></tbody></table></section><section><h3>Constructors</h3><table><thead><tr><th aria-label="Name"></th><th>Est.</th><th>Actual</th><th>Delta</th></tr></thead><tbody id="audit-constructor-rows"></tbody></table></section></div></form></dialog>
   <script>window.GA_MEASUREMENT_ID = "G-0GCZQDW467";</script>
-  <script src="mockup.js?v=abu-dhabi-post-quali-20261205"></script>
+  <script src="mockup.js?v=offseason-2027-2"></script>
 </body>
 </html>

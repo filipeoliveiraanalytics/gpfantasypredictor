@@ -59,7 +59,6 @@ const els = {
   constructorMaeDetail: document.querySelector("#constructor-mae-detail"),
   shifts: document.querySelector("#biggest-shifts"),
   openAudit: document.querySelector("#open-audit"),
-  auditTeaserCopy: document.querySelector("#audit-teaser-copy"),
   auditButtonLabel: document.querySelector("#audit-button-label"),
   pickerDialog: document.querySelector("#picker-dialog"),
   pickerTitle: document.querySelector("#picker-title"),
@@ -541,10 +540,10 @@ function renderAudit() {
   }).join("");
 }
 
-function populateAuditSelect() {
+function populateAuditSelect({ oldestFirst = false } = {}) {
   const stageOrder = { "Pre-Weekend": 0, "After Practice": 1, "Post-Quali": 2 };
   const audits = [...state.audits].sort((left, right) =>
-    right.scored_at.localeCompare(left.scored_at) || stageOrder[left.mode] - stageOrder[right.mode]
+    (oldestFirst ? 1 : -1) * left.scored_at.localeCompare(right.scored_at) || stageOrder[left.mode] - stageOrder[right.mode]
   );
   const gps = [...new Map(audits.map((audit) => [audit.gp_key, audit])).values()];
   els.auditSelect.innerHTML = gps.map((audit) =>
@@ -553,7 +552,6 @@ function populateAuditSelect() {
   const preferred = audits.find((audit) => audit.gp_key === gps[0].gp_key && audit.mode === "Post-Quali") || audits[0];
   els.auditSelect.value = preferred.gp_key;
   renderAuditStages(preferred.mode);
-  els.auditTeaserCopy.textContent = "Compare completed forecasts with official Fantasy scores, now including Qatar.";
   els.auditButtonLabel.textContent = "Browse forecast reviews";
   renderAudit();
 }
@@ -991,28 +989,36 @@ function runOptimizer() {
   }, 0);
 }
 
-function renderAuditDialog() {
-  const audit = activeAudit();
-  const rows = auditRowsFor(audit);
+function renderAuditFlag(flag, audit) {
   const auditFlags = {
     Netherlands: ["netherlands", "Netherlands"],
     Italy: ["italy", "Italy"],
     Madrid: ["spain", "Spain"],
     Azerbaijan: ["azerbaijan", "Azerbaijan"],
-    Bahrain: ["malaysia", "Malaysia"],
+    Bahrain: ["bahrain", "Bahrain"],
     Singapore: ["singapore", "Singapore"],
     "United States": ["usa", "United States"],
     Mexico: ["mexico", "Mexico"],
     Brazil: ["brazil", "Brazil"],
     "Las Vegas": ["usa", "United States"],
     Qatar: ["qatar", "Qatar"],
+    "Abu Dhabi": ["uae", "United Arab Emirates"],
   };
   const [flagClass, flagLabel] = auditFlags[audit.gp_key] || ["spain", "Spain"];
-  els.auditFlag.className = `audit-flag flag-${flagClass}`;
-  const flagImage = { Bahrain: "malaysia-flag.svg", Singapore: "singapore-flag.svg", "United States": "usa-flag.svg", "Las Vegas": "usa-flag.svg", Mexico: "mexico-flag.svg", Brazil: "brazil-flag.svg", Qatar: "qatar-flag.svg" }[audit.gp_key];
-  els.auditFlag.style.backgroundImage = flagImage ? `url("${flagImage}")` : "";
-  els.auditFlag.style.backgroundSize = flagImage ? "100% 100%" : "";
-  els.auditFlag.setAttribute("aria-label", `${flagLabel} flag`);
+  flag.className = `audit-flag flag-${flagClass}`;
+  const flagImage = audit.gp_key === "Abu Dhabi"
+    ? document.querySelector('.race-meta .flag[alt="United Arab Emirates flag"]')?.getAttribute("src")
+    : { Singapore: "singapore-flag.svg", "United States": "usa-flag.svg", "Las Vegas": "usa-flag.svg", Mexico: "mexico-flag.svg", Brazil: "brazil-flag.svg", Qatar: "qatar-flag.svg" }[audit.gp_key];
+  flag.style.backgroundImage = flagImage ? `url("${flagImage}")` : "";
+  flag.style.backgroundSize = flagImage ? "100% 100%" : "";
+  flag.setAttribute("aria-label", `${flagLabel} flag`);
+}
+
+function renderAuditDialog() {
+  const audit = activeAudit();
+  if (!audit) return;
+  const rows = auditRowsFor(audit);
+  renderAuditFlag(els.auditFlag, audit);
   els.auditTitle.textContent = `${audit.gp_display} | ${audit.mode}`;
   els.auditNote.textContent = audit.forecast_source === "replayed"
     ? ""
@@ -1064,7 +1070,43 @@ async function renderSiteUpdated() {
   }
 }
 
+async function initialiseArchive() {
+  const reviews = document.querySelector("#season-reviews");
+  try {
+    [state.audits, state.auditRows] = await Promise.all(
+      ["fantasy_forecast_tracker.csv", "fantasy_forecast_asset_audit.csv"].map(async file => {
+        const response = await fetch(`${DATA_ROOT}/${file}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(file);
+        const rows = parseCsv(await response.text());
+        if (!rows[0]?.gp_key) throw new Error(file);
+        return rows;
+      })
+    );
+    populateAuditSelect({ oldestFirst: true });
+    reviews.replaceChildren(...Array.from(els.auditSelect.options, option => {
+      const button = document.createElement("button");
+      const flag = document.createElement("span");
+      flag.setAttribute("aria-hidden", "true");
+      renderAuditFlag(flag, { gp_key: option.value });
+      button.append(flag, option.text);
+      button.addEventListener("click", () => {
+        els.auditSelect.value = option.value;
+        renderAuditStages("Post-Quali");
+        els.openAudit.click();
+      });
+      return button;
+    }));
+  } catch (error) {
+    console.error(error);
+    const retry = document.createElement("button");
+    retry.textContent = "Reviews unavailable. Try again";
+    retry.onclick = initialiseArchive;
+    reviews.replaceChildren(retry);
+  }
+}
+
 async function initialise() {
+  if (document.body.hasAttribute("data-offseason")) return initialiseArchive();
   void renderSiteUpdated();
   const [projectionResponse, auditResponse, auditRowsResponse, priceThresholdResponse] = await Promise.all([
     fetch(`${DATA_ROOT}/fantasy_projections.csv`, { cache: "no-store" }),
